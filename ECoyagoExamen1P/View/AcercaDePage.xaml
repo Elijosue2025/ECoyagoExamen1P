@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ECoyagoExamen1P.View.AcercaDePage"
+             Title="AcercaDePage">
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="25">
+
+            <!-- Usuario Conectado -->
+            <Label x:Name="lblUsuarioConectado"
+                   FontSize="14"
+                   TextColor="#059669"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <!-- Título -->
+            <Label Text="INFORMACIÓN DEL ESTUDIANTE"
+                   Style="{StaticResource TituloStyle}"
+                   TextColor="#1E3A8A"
+                   FontSize="20"/>
+
+            <!-- Foto del estudiante -->
+            <Frame Style="{StaticResource FrameStyle}"
+                   CornerRadius="100"
+                   WidthRequest="150"
+                   HeightRequest="150"
+                   Padding="0"
+                   HorizontalOptions="Center">
+                <Label Text="👨‍🎓"
+                       FontSize="80"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+            </Frame>
+
+            <!-- Información del estudiante -->
+            <Frame Style="{StaticResource FrameStyle}">
+                <VerticalStackLayout Spacing="12">
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="👤 Nombre:" 
+                               FontAttributes="Bold"
+                               Style="{StaticResource LabelStyle}"/>
+                        <Label Text="[Tu Nombre Completo]"
+                               Style="{StaticResource LabelStyle}"/>
+                    </HorizontalStackLayout>
+
+                    <BoxView HeightRequest="1" BackgroundColor="#E5E7EB"/>
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="🎓 Carrera:" 
+                               FontAttributes="Bold"
+                               Style="{StaticResource LabelStyle}"/>
+                        <Label Text="Desarrollo de Software"
+                               Style="{StaticResource LabelStyle}"/>
+                    </HorizontalStackLayout>
+
+                    <BoxView HeightRequest="1" BackgroundColor="#E5E7EB"/>
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="📚 Materia:" 
+                               FontAttributes="Bold"
+                               Style="{StaticResource LabelStyle}"/>
+                        <Label Text="Desarrollo para Dispositivos Móviles"
+                               Style="{StaticResource LabelStyle}"/>
+                    </HorizontalStackLayout>
+
+                    <BoxView HeightRequest="1" BackgroundColor="#E5E7EB"/>
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="👨‍🏫 Docente:" 
+                               FontAttributes="Bold"
+                               Style="{StaticResource LabelStyle}"/>
+                        <Label Text="PhD. Renato Toasa"
+                               Style="{StaticResource LabelStyle}"/>
+                    </HorizontalStackLayout>
+
+                    <BoxView HeightRequest="1" BackgroundColor="#E5E7EB"/>
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="📅 Fecha:" 
+                               FontAttributes="Bold"
+                               Style="{StaticResource LabelStyle}"/>
+                        <Label Text="Octubre 2025"
+                               Style="{StaticResource LabelStyle}"/>
+                    </HorizontalStackLayout>
+
+                    <BoxView HeightRequest="1" BackgroundColor="#E5E7EB"/>
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="📧 Email:" 
+                               FontAttributes="Bold"
+                               Style="{StaticResource LabelStyle}"/>
+                        <Label Text="estudiante@uisrael.edu.ec"
+                               Style="{StaticResource LabelStyle}"/>
+                    </HorizontalStackLayout>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Información de la app -->
+            <Frame Style="{StaticResource FrameStyle}"
+                   BackgroundColor="#FEF3C7">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="📱 Información de la Aplicación"
+                           FontAttributes="Bold"
+                           TextColor="#92400E"
+                           FontSize="14"/>
+                    <Label Text="Sistema de Registro de UPS"
+                           FontSize="12" TextColor="#92400E"/>
+                    <Label Text="Versión: 1.0.0"
+                           FontSize="12" TextColor="#92400E"/>
+                    <Label Text="Plataforma: .NET MAUI"
+                           FontSize="12" TextColor="#92400E"/>
+                    <Label Text="Universidad Tecnológica Israel"
+                           FontSize="12" TextColor="#92400E"
+                           FontAttributes="Bold"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Botón Volver -->
+            <Button Text="Volver"
+                    Style="{StaticResource ButtonSecondary}"
+                    Clicked="OnVolverClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

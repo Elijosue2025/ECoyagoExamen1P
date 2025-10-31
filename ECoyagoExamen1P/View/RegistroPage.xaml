@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ECoyagoExamen1P.View.RegistroPage"
+             Title="RegistroPage">
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="20">
+
+            <!-- Usuario Conectado -->
+            <Label x:Name="lblUsuarioConectado"
+                   FontSize="14"
+                   TextColor="#059669"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,10"/>
+
+            <!-- Título -->
+            <Label Text="REGISTRO"
+                   Style="{StaticResource TituloStyle}"
+                   TextColor="Blue"
+                   FontSize="22"/>
+
+            <!-- GRID 1: Datos Personales (2 Filas x 3 Columnas) -->
+            <Frame Style="{StaticResource FrameStyle}">
+                <Grid RowDefinitions="Auto,Auto" 
+                      ColumnDefinitions="*,*,*"
+                      RowSpacing="12"
+                      ColumnSpacing="10">
+
+                    <!-- Fila 0: Labels -->
+                    <Label Text="Nombre" Grid.Row="0" Grid.Column="0"
+                           Style="{StaticResource LabelStyle}"
+                           FontAttributes="Bold" HorizontalOptions="Center"/>
+                    <Label Text="Apellido" Grid.Row="0" Grid.Column="1"
+                           Style="{StaticResource LabelStyle}"
+                           FontAttributes="Bold" HorizontalOptions="Center"/>
+                    <Label Text="Voltiamperio VA" Grid.Row="0" Grid.Column="2"
+                           Style="{StaticResource LabelStyle}"
+                           FontAttributes="Bold" HorizontalOptions="Center"/>
+
+                    <!-- Fila 1: Inputs -->
+                    <Entry x:Name="txtNombre" Grid.Row="1" Grid.Column="0"
+                           Placeholder="Ingresar Nombre"
+                           Style="{StaticResource EntryStyle}"/>
+                    <Entry x:Name="txtApellido" Grid.Row="1" Grid.Column="1"
+                           Placeholder="Ingresar Apellido"
+                           Style="{StaticResource EntryStyle}"/>
+                    <Picker x:Name="pickerVA" Grid.Row="1" Grid.Column="2"
+                            Title="Seleccionar VA"
+                            BackgroundColor="#F3F4F6">
+                        <Picker.Items>
+                            <x:String>500</x:String>
+                            <x:String>750</x:String>
+                            <x:String>1000</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </Grid>
+            </Frame>
+
+            <!-- GRID 2: Detalles de Pago (4 Filas x 2 Columnas) -->
+            <Frame Style="{StaticResource FrameStyle}">
+                <Grid RowDefinitions="Auto,Auto,Auto,Auto" 
+                      ColumnDefinitions="Auto,*"
+                      RowSpacing="15"
+                      ColumnSpacing="10">
+
+                    <!-- Fila 0: Fecha -->
+                    <Label Text="Fecha:" Grid.Row="0" Grid.Column="0"
+                           Style="{StaticResource LabelStyle}"
+                           FontAttributes="Bold"/>
+                    <DatePicker x:Name="dateFecha" Grid.Row="0" Grid.Column="1"
+                                Format="dd/MM/yyyy"
+                                BackgroundColor="#F3F4F6"/>
+
+                    <!-- Fila 1: Ciudad -->
+                    <Label Text="Ciudad:" Grid.Row="1" Grid.Column="0"
+                           Style="{StaticResource LabelStyle}"
+                           FontAttributes="Bold"/>
+                    <Picker x:Name="pickerCiudad" Grid.Row="1" Grid.Column="1"
+                            Title="Seleccione ciudad"
+                            BackgroundColor="#F3F4F6">
+                        <Picker.Items>
+                            <x:String>Quito</x:String>
+                            <x:String>Guayaquil</x:String>
+                            <x:String>Cuenca</x:String>
+                            <x:String>Ambato</x:String>
+                            <x:String>Machala</x:String>
+                            <x:String>Manta</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <!-- Fila 2: Monto Inicial -->
+                    <Label Text="Monto Inicial:" Grid.Row="2" Grid.Column="0"
+                           Style="{StaticResource LabelStyle}"
+                           FontAttributes="Bold"/>
+                    <Entry x:Name="txtMontoInicial" Grid.Row="2" Grid.Column="1"
+                           Placeholder="Calculado automáticamente"
+                           IsReadOnly="True"
+                           Style="{StaticResource EntryStyle}"
+                           BackgroundColor="#E5E7EB"/>
+
+                    <!-- Fila 3: Calcular y Cuota -->
+                    <Button Text="Calcular" Grid.Row="3" Grid.Column="0"
+                            Style="{StaticResource ButtonPrimary}"
+                            Clicked="OnCalcularClicked"/>
+                    <Entry x:Name="txtCuotaMensual" Grid.Row="3" Grid.Column="1"
+                           Placeholder="Cuota mensual"
+                           IsReadOnly="True"
+                           Style="{StaticResource EntryStyle}"
+                           BackgroundColor="#E5E7EB"/>
+                </Grid>
+            </Frame>
+
+            <!-- Botón Ver Resumen -->
+            <Button Text="Ver Resumen"
+                    Style="{StaticResource ButtonPrimary}"
+                    BackgroundColor="#059669"
+                    Clicked="OnVerResumenClicked"
+                    Margin="0,10,0,20"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

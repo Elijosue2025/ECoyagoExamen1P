@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ECoyagoExamen1P.View.LoginPage"
+             Title="LoginPage">
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="25">
+
+            <!-- Título -->
+            <Label Text="SISTEMA DE REGISTRO UPS"
+                   Style="{StaticResource TituloStyle}"
+                   TextColor="Red"
+                   FontSize="20"
+                   HorizontalOptions="Center"/>
+
+            <!-- Logo de la empresa -->
+            <Image Source="uisrael.jpg"
+                   HeightRequest="150"
+                   WidthRequest="150"
+                   Aspect="AspectFit"
+                   HorizontalOptions="Center"
+                   Margin="0,10,0,20"/>
+
+            <!-- GRID 3 Filas x 2 Columnas -->
+            <Grid RowDefinitions="Auto,Auto,Auto" 
+                  ColumnDefinitions="Auto,*"
+                  RowSpacing="15"
+                  ColumnSpacing="10"
+                  Padding="20"
+                  BackgroundColor="White">
+
+                <!-- Fila 0: Usuario -->
+                <Label Text="Usuario:" 
+                       Grid.Row="0" Grid.Column="0"
+                       Style="{StaticResource LabelStyle}"
+                       FontAttributes="Bold"/>
+                <Entry x:Name="txtUsuario"
+                       Grid.Row="0" Grid.Column="1"
+                       Placeholder="Ingrese usuario"
+                       Style="{StaticResource EntryStyle}"/>
+
+                <!-- Fila 1: Contraseña -->
+                <Label Text="Contraseña:" 
+                       Grid.Row="1" Grid.Column="0"
+                       Style="{StaticResource LabelStyle}"
+                       FontAttributes="Bold"/>
+                <Entry x:Name="txtPassword"
+                       Grid.Row="1" Grid.Column="1"
+                       Placeholder="Ingrese contraseña"
+                       IsPassword="True"
+                       Style="{StaticResource EntryStyle}"/>
+
+                <!-- Fila 2: Botones -->
+                <Button Text="Iniciar Sesión"
+                        Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                        Style="{StaticResource ButtonPrimary}"
+                        Clicked="OnIniciarSesionClicked"/>
+            </Grid>
+
+            <!-- Botón Acerca de -->
+            <Button Text="Acerca de"
+                    Style="{StaticResource ButtonSecondary}"
+                    Clicked="OnAcercaDeClicked"
+                    Margin="0,10,0,0"/>
+
+            <!-- Información de usuarios -->
+            <Frame Style="{StaticResource FrameStyle}"
+                   BackgroundColor="#FEF2F2"
+                   Margin="0,20,0,0">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="👤 Usuarios de prueba:"
+                           FontAttributes="Bold"
+                           TextColor="#DC2626"/>
+                    <Label Text="• estudiante2025 / moviles"
+                           FontSize="12" TextColor="#7F1D1D"/>
+                    <Label Text="• uisrael / 2025"
+                           FontSize="12" TextColor="#7F1D1D"/>
+                    <Label Text="• sistemas / 2025_1"
+                           FontSize="12" TextColor="#7F1D1D"/>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

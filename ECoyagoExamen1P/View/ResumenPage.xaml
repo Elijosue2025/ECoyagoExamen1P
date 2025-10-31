@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ECoyagoExamen1P.View.ResumenPage"
+             Title="ResumenPage">
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="20">
+
+            <!-- Usuario Conectado -->
+            <Label x:Name="lblUsuarioConectado"
+                   FontSize="14"
+                   TextColor="#059669"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <!-- Título -->
+            <Label Text="RESUMEN"
+                   Style="{StaticResource TituloStyle}"
+                   TextColor="#DC2626"
+                   FontSize="22"/>
+
+            <!-- GRID 8 Filas x 2 Columnas -->
+            <Frame Style="{StaticResource FrameStyle}"
+                   BackgroundColor="#F9FAFB">
+                <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" 
+                      ColumnDefinitions="Auto,*"
+                      RowSpacing="12"
+                      ColumnSpacing="15">
+
+                    <!-- Fila 0: Nombre -->
+                    <Label Text="Nombre:" Grid.Row="0" Grid.Column="0"
+                           Style="{StaticResource LabelStyle}"
+                           FontAttributes="Bold"/>
+                    <Label x:Name="lblNombre" Grid.Row="0" Grid.Column="1"
+                           Style="{StaticResource LabelStyle}"
+                           TextColor="#1F2937"/>
+
+                    <!-- Fila 1: Apellido -->
+                    <Label Text="Apellido:" Grid.Row="1" Grid.Column="0"
+                           Style="{StaticResource LabelStyle}"
+                           FontAttributes="Bold"/>
+                    <Label x:Name="lblApellido" Grid.Row="1" Grid.Column="1"
+                           Style="{StaticResource LabelStyle}"
+                           TextColor="#1F2937"/>
+
+                    <!-- Fila 2: VA -->
+                    <Label Text="VA:" Grid.Row="2" Grid.Column="0"
+                           Style="{StaticResource LabelStyle}"
+                           FontAttributes="Bold"/>
+                    <Label x:Name="lblVA" Grid.Row="2" Grid.Column="1"
+                           Style="{StaticResource LabelStyle}"
+                           TextColor="#1F2937"/>
+
+                    <!-- Fila 3: Fecha -->
+                    <Label Text="Fecha:" Grid.Row="3" Grid.Column="0"
+                           Style="{StaticResource LabelStyle}"
+                           FontAttributes="Bold"/>
+                    <Label x:Name="lblFecha" Grid.Row="3" Grid.Column="1"
+                           Style="{StaticResource LabelStyle}"
+                           TextColor="#1F2937"/>
+
+                    <!-- Fila 4: Ciudad -->
+                    <Label Text="Ciudad:" Grid.Row="4" Grid.Column="0"
+                           Style="{StaticResource LabelStyle}"
+                           FontAttributes="Bold"/>
+                    <Label x:Name="lblCiudad" Grid.Row="4" Grid.Column="1"
+                           Style="{StaticResource LabelStyle}"
+                           TextColor="#1F2937"/>
+
+                    <!-- Fila 5: Monto Inicial -->
+                    <Label Text="Monto Inicial:" Grid.Row="5" Grid.Column="0"
+                           Style="{StaticResource LabelStyle}"
+                           FontAttributes="Bold"/>
+                    <Label x:Name="lblMontoInicial" Grid.Row="5" Grid.Column="1"
+                           Style="{StaticResource LabelStyle}"
+                           TextColor="#059669"
+                           FontAttributes="Bold"/>
+
+                    <!-- Fila 6: Cuota Mensual -->
+                    <Label Text="Cuota Mensual:" Grid.Row="6" Grid.Column="0"
+                           Style="{StaticResource LabelStyle}"
+                           FontAttributes="Bold"/>
+                    <Label x:Name="lblCuotaMensual" Grid.Row="6" Grid.Column="1"
+                           Style="{StaticResource LabelStyle}"
+                           TextColor="#3B82F6"
+                           FontAttributes="Bold"/>
+
+                    <!-- Fila 7: Pago Total -->
+                    <Label Text="Pago Total:" Grid.Row="7" Grid.Column="0"
+                           Style="{StaticResource LabelStyle}"
+                           FontAttributes="Bold"
+                           FontSize="16"/>
+                    <Label x:Name="lblPagoTotal" Grid.Row="7" Grid.Column="1"
+                           Style="{StaticResource LabelStyle}"
+                           TextColor="#DC2626"
+                           FontAttributes="Bold"
+                           FontSize="18"/>
+                </Grid>
+            </Frame>
+
+            <!-- Detalle de cálculo -->
+            <Frame Style="{StaticResource FrameStyle}"
+                   BackgroundColor="#EFF6FF">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="💡 Detalle del Cálculo"
+                           FontAttributes="Bold"
+                           TextColor="#1E40AF"
+                           FontSize="14"/>
+                    <Label Text="• Costo del UPS: $300.00"
+                           FontSize="12" TextColor="#1E40AF"/>
+                    <Label Text="• Monto inicial: 15% del costo"
+                           FontSize="12" TextColor="#1E40AF"/>
+                    <Label Text="• Cuota mensual: (saldo/3) + 5% del costo"
+                           FontSize="12" TextColor="#1E40AF"/>
+                    <Label Text="• Total a pagar en 3 cuotas mensuales"
+                           FontSize="12" TextColor="#1E40AF"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Botón Cerrar Sesión -->
+            <Button Text="Cerrar Sesión"
+                    Style="{StaticResource ButtonPrimary}"
+                    BackgroundColor="#DC2626"
+                    Clicked="OnCerrarSesionClicked"
+                    Margin="0,10,0,20"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
